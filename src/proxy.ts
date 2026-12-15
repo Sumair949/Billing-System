@@ -65,6 +65,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
     matcher: [
-        "/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+        // api/keep-alive is excluded so Vercel Cron can reach it without a
+        // login session; the route checks CRON_SECRET itself.
+        "/((?!_next/static|_next/image|favicon\\.ico|api/keep-alive|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
     ],
 };
